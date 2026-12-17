@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Route Not Found | Flamingo Tours</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .notfound-hero {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100svh;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 6.5rem 0 3rem;
+        background: var(--bg-lagoon);
+        color: #fff;
+        overflow: hidden;
+      }
+
+      .notfound-bg {
+        position: absolute;
+        inset: -3%;
+        background-image: url("Assets/SilkRoute_Popular_Package.webp");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.24;
+        filter: saturate(0.85);
+        transform: scale(1.06);
+        animation: slowZoom404 18s ease-in-out infinite alternate;
+      }
+
+      @keyframes slowZoom404 {
+        from { transform: scale(1.04); }
+        to { transform: scale(1.12); }
+      }
+
+      .notfound-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(230, 83, 65, 0.18) 0%, transparent 52%),
+          linear-gradient(180deg, rgba(8, 23, 21, 0.72) 0%, rgba(7, 20, 18, 0.94) 100%);
+      }
+
+      .notfound-shell {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 720px;
+        width: 100%;
+      }
+
+      .notfound-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(12px);
+        border-radius: var(--radius-pill);
+        padding: 0.38rem 0.95rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #ffafa4;
+        margin-bottom: 1.25rem;
+      }
+
+      .digits-404 {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(0.6rem, 2.5vw, 1.4rem);
+        font-family: var(--font-serif);
+        font-size: clamp(5.2rem, 18vw, 10.5rem);
+        font-weight: 700;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        margin-bottom: 1.25rem;
+      }
+
+      .digit-char {
+        background: linear-gradient(180deg, #ffffff 15%, rgba(255, 198, 189, 0.82) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .compass-zero {
+        width: clamp(82px, 18vw, 144px);
+        height: clamp(82px, 18vw, 144px);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1.5px solid rgba(255, 174, 163, 0.45);
+        backdrop-filter: blur(14px);
+        display: grid;
+        place-items: center;
+        position: relative;
+        box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(230, 83, 65, 0.2);
+      }
+
+      .compass-ring {
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        border: 1px dashed rgba(255, 255, 255, 0.28);
+        animation: spinCompass 22s linear infinite;
+      }
+
+      @keyframes spinCompass {
+        to { transform: rotate(360deg); }
+      }
+
+      .compass-needle {
+        width: 56%;
+        height: 56%;
+        color: #ff9c90;
+      }
+
+      .notfound-title {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 700;
+        line-height: 1.06;
+        margin: 0 0 0.85rem;
+      }
+
+      .notfound-title em {
+        font-style: italic;
+        color: #ffaea3;
+      }
+
+      .notfound-copy {
+        margin: 0 auto 1.75rem;
+        max-width: 48ch;
+        color: var(--text-light-muted);
+        font-size: clamp(0.94rem, 1.5vw, 1.05rem);
+      }
+
+      .notfound-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.85rem;
+        margin-bottom: 1.85rem;
+      }
+
+      .notfound-routes {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .notfound-routes a {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.88);
+        border-radius: var(--radius-pill);
+        padding: 0.38rem 0.9rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        transition: transform 0.25s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
+      }
+
+      .notfound-routes a:hover {
+        background: var(--flamingo);
+        border-color: var(--flamingo);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-pill">
+        <a href="index.html" class="brand-logo" aria-label="Flamingo Tours Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="19" fill="url(#flamingoGrad404)" stroke="rgba(255,255,255,0.32)" />
+              <path
+                d="M25.5 11.5C23.6 9.9 20.8 10.2 19.6 12.2C18.7 13.7 19.3 15.8 20.2 17.4C21.2 19.2 21.5 21.1 20.2 22.7C18.8 24.4 15.8 24.7 13.8 23.1C12.3 21.9 11.9 19.7 12.8 17.9C13.4 16.7 14.6 16.1 15.6 16.5"
+                stroke="#FFF7F4"
+                stroke-width="2.1"
+                stroke-linecap="round"
+              />
+              <path d="M25.5 11.5L28 12.7L25.6 13.8" stroke="#FFF7F4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M18.5 24.2V30.5M18.5 27.6L21.5 29.8" stroke="#FFF7F4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <defs>
+                <linearGradient id="flamingoGrad404" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F06452" />
+                  <stop offset="1" stop-color="#B92D20" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Flamingo Tours</strong>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <a href="index.html" class="nav-phone-pill hide-mobile">Home</a>
+          <a
+            href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20need%20help%20finding%20a%20tour%20package."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm"
+          >
+            WhatsApp Desk
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="notfound-hero">
+      <div class="notfound-bg" aria-hidden="true"></div>
+      <div class="notfound-scrim" aria-hidden="true"></div>
+      <div class="hero-aurora hero-aurora-1" aria-hidden="true"></div>
+      <div class="hero-aurora hero-aurora-2" aria-hidden="true"></div>
+
+      <svg class="hero-flight-svg" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          class="hero-flight-arc"
+          d="M-40 520 C 310 240, 670 610, 1020 230 C 1220 40, 1360 170, 1490 80"
+          stroke="url(#flight404Grad)"
+          stroke-width="1.6"
+          stroke-dasharray="7 7"
+        />
+        <defs>
+          <linearGradient id="flight404Grad" x1="0" y1="520" x2="1440" y2="80" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="rgba(255,156,144,0)" />
+            <stop offset="50%" stop-color="rgba(255,156,144,0.65)" />
+            <stop offset="100%" stop-color="rgba(255,212,140,0)" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="container notfound-shell">
+        <div class="notfound-badge" data-404-stagger>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Detour Detected · Page Not Found</span>
+        </div>
+
+        <div class="digits-404" data-404-stagger aria-label="404">
+          <span class="digit-char">4</span>
+          <span class="compass-zero" id="compassZero" aria-hidden="true">
+            <span class="compass-ring"></span>
+            <svg class="compass-needle" id="compassNeedle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9.5" stroke="rgba(255,255,255,0.35)" />
+              <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="#FF9C90" stroke="#FFF7F4" stroke-width="1.2" />
+            </svg>
+          </span>
+          <span class="digit-char">4</span>
+        </div>
+
+        <h1 class="notfound-title" data-404-stagger>
+          Off the Map, <em>Still</em> in Good Hands
+        </h1>
+        <p class="notfound-copy" data-404-stagger>
+          The destination route you charted doesn’t exist—or has flown somewhere new. Return to Flamingo Tours or message us on WhatsApp to plan your next getaway.
+        </p>
+
+        <div class="notfound-ctas" data-404-stagger>
+          <a href="index.html" class="btn btn-primary btn-lg">
+            <span>Back to Home</span>
+          </a>
+          <a
+            href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20would%20like%20to%20book%20a%20tour%20package."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-glass btn-lg"
+          >
+            <span>WhatsApp · 96740 70707</span>
+          </a>
+        </div>
+
+        <div class="notfound-routes" data-404-stagger>
+          <a href="index.html#trending">Trending Horizons</a>
+          <a href="index.html#packages">All 17+ Packages</a>
+          <a href="index.html#gallery">Traveler Gallery</a>
+          <a href="index.html#contact">Kolkata Office</a>
+        </div>
+      </div>
+    </main>
+
+    <script type="module">
+      (async () => {
+        try {
+          const motion = await import("https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm");
+          const items = document.querySelectorAll("[data-404-stagger]");
+          if (items.length) {
+            motion.animate(
+              items,
+              { opacity: [0, 1], transform: ["translateY(26px)", "translateY(0px)"] },
+              { duration: 0.72, delay: motion.stagger(0.085), easing: [0.22, 1, 0.36, 1] }
+            );
+          }
+          const needle = document.getElementById("compassNeedle");
+          const compassZero = document.getElementById("compassZero");
+          if (needle) {
+            motion.animate(
+              needle,
+              { transform: ["rotate(-18deg)", "rotate(24deg)"] },
+              { duration: 2.4, repeat: Infinity, direction: "alternate", easing: "ease-in-out" }
+            );
+          }
+          if (compassZero) {
+            motion.animate(
+              compassZero,
+              { transform: ["translateY(0px)", "translateY(-8px)"] },
+              { duration: 2.8, repeat: Infinity, direction: "alternate", easing: "ease-in-out" }
+            );
+          }
+        } catch {
+          /* Graceful CSS fallback */
+        }
+      })();
+    </script>
+  </body>
+</html>

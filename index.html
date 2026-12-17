@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flamingo Tours | Curated Domestic &amp; International Holidays · Kolkata</title>
+    <meta
+      name="description"
+      content="Flamingo Tours (Flamingo Holidays) — 5.0★ Google-rated tour operator in Ariadaha, Dakshineswar, Kolkata. Book domestic & international holidays directly on WhatsApp (+91 96740 70707)."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Animation Engines: GSAP (21st.dev Card Fan Carousel) & Motion / Framer Motion (ES module in app.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <!-- Top Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Sleek Floating Glass Header (No upper strip) -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-pill">
+        <a href="#hero" class="brand-logo" aria-label="Flamingo Tours Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="19" fill="url(#flamingoGrad)" stroke="rgba(255,255,255,0.32)" />
+              <path
+                d="M25.5 11.5C23.6 9.9 20.8 10.2 19.6 12.2C18.7 13.7 19.3 15.8 20.2 17.4C21.2 19.2 21.5 21.1 20.2 22.7C18.8 24.4 15.8 24.7 13.8 23.1C12.3 21.9 11.9 19.7 12.8 17.9C13.4 16.7 14.6 16.1 15.6 16.5"
+                stroke="#FFF7F4"
+                stroke-width="2.1"
+                stroke-linecap="round"
+              />
+              <path d="M25.5 11.5L28 12.7L25.6 13.8" stroke="#FFF7F4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M18.5 24.2V30.5M18.5 27.6L21.5 29.8" stroke="#FFF7F4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <defs>
+                <linearGradient id="flamingoGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F06452" />
+                  <stop offset="1" stop-color="#B92D20" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Flamingo Tours</strong>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="#trending">Trending</a>
+          <a href="#packages">Packages</a>
+          <a href="#stays">Stays</a>
+          <a href="#about">About</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="tel:+919674070707" class="nav-phone-pill hide-mobile">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>96740 70707</span>
+          </a>
+          <a
+            href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20would%20like%20to%20book%20a%20tour%20package."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm"
+          >
+            Book Now
+          </a>
+          <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <div class="drawer-head">
+          <div class="drawer-brand">
+            <strong>Flamingo Tours</strong>
+            <small>Ariadaha, Dakshineswar · Kolkata</small>
+          </div>
+          <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close navigation menu">✕</button>
+        </div>
+        <a href="#trending" class="drawer-link">Trending Escapes</a>
+        <a href="#packages" class="drawer-link">Tour Packages</a>
+        <a href="#stays" class="drawer-link">Stays &amp; Services</a>
+        <a href="#about" class="drawer-link">About Flamingo Tours</a>
+        <a href="#gallery" class="drawer-link">Traveler Gallery</a>
+        <a href="#reviews" class="drawer-link">Google Reviews</a>
+        <a href="#contact" class="drawer-link">Contact Desk</a>
+        <div class="drawer-cta">
+          <p class="drawer-hours">Open Fri–Wed · 10 AM – 9 PM (Thu Closed)</p>
+          <a href="tel:+919674070707" class="btn btn-outline btn-full">Call 96740 70707</a>
+          <a
+            href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20would%20like%20to%20book%20a%20holiday%20package."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-full"
+          >
+            Book on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- 1. ATMOSPHERIC KINETIC HERO (Minimal Info, Maximum Feeling & Motion) -->
+      <section class="hero" id="hero">
+        <div class="hero-slides" id="heroSlides" aria-hidden="true">
+          <div class="hero-slide is-active" style="background-image: url('Assets/Gangtok_Darjeeling.jpg')"></div>
+          <div class="hero-slide" style="background-image: url('Assets/kashmir_trnding.webp')"></div>
+          <div class="hero-slide" style="background-image: url('Assets/andaman_trending.webp')"></div>
+          <div class="hero-slide" style="background-image: url('Assets/bali.webp')"></div>
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-aurora hero-aurora-1" aria-hidden="true"></div>
+        <div class="hero-aurora hero-aurora-2" aria-hidden="true"></div>
+        <div class="hero-motes" id="heroMotes" aria-hidden="true"></div>
+
+        <!-- Animated SVG Flight Arc -->
+        <svg class="hero-flight-svg" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            class="hero-flight-arc"
+            d="M-40 540 C 280 280, 620 620, 980 260 C 1180 60, 1340 180, 1490 90"
+            stroke="url(#flightArcGrad)"
+            stroke-width="1.6"
+            stroke-dasharray="7 7"
+          />
+          <circle class="hero-flight-pulse" cx="980" cy="260" r="5" fill="#FF9C90" />
+          <circle class="hero-flight-ring" cx="980" cy="260" r="18" stroke="rgba(255,156,144,0.45)" stroke-width="1.2" />
+          <defs>
+            <linearGradient id="flightArcGrad" x1="0" y1="540" x2="1440" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(255,156,144,0)" />
+              <stop offset="35%" stop-color="rgba(255,156,144,0.55)" />
+              <stop offset="70%" stop-color="rgba(255,212,140,0.65)" />
+              <stop offset="100%" stop-color="rgba(255,212,140,0)" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="container hero-stage-minimal">
+          <h1 class="hero-title" id="heroTitle" data-hero-stagger>
+            <span class="hero-line">Feel the <em>Journey.</em></span>
+            <span class="hero-line">
+              Live the
+              <span class="hero-kinetic-wrap">
+                <em class="hero-kinetic-word" id="heroKineticWord">Horizon.</em>
+                <span class="hero-kinetic-underline" id="heroKineticUnderline" aria-hidden="true"></span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero-subtitle" data-hero-stagger>
+            Handpicked hills, islands &amp; unforgettable escapes.
+          </p>
+
+          <div class="hero-ctas" data-hero-stagger>
+            <a href="#packages" class="btn btn-primary btn-lg hero-cta-main">
+              <span>Explore Escapes</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20want%20to%20book%20a%20trip."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-glass btn-lg"
+            >
+              <span>Book on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Animated Scroll Cue -->
+        <a href="#trending" class="hero-scroll-cue" data-hero-stagger aria-label="Scroll to trending destinations">
+          <span class="scroll-mouse" aria-hidden="true"><span class="scroll-wheel"></span></span>
+          <span>Scroll</span>
+        </a>
+      </section>
+
+      <!-- 2. TRENDING ESCAPES — 21st.dev CARD FAN CAROUSEL -->
+      <section class="section section-dark" id="trending">
+        <div class="container">
+          <div class="section-header section-header-center" data-reveal>
+            <span class="section-eyebrow">21st.dev Interactive Showcase · Signature Collection</span>
+            <h2 class="section-title">Trending Horizons &amp; Fan Favorites</h2>
+            <p class="section-lead">
+              Hover across the fanned arc or step through our most-requested destinations. Click any featured card to inspect its itinerary or book instantly on WhatsApp.
+            </p>
+          </div>
+
+          <!-- Ported 21st.dev Card Fan Carousel (https://21st.dev/@aayush-duhan/components/card-fan-carousel) -->
+          <div class="fan-carousel-shell" id="fanCarouselShell">
+            <div class="fan-layout" id="fanTrack" aria-live="polite"></div>
+
+            <div class="fan-active-meta" id="fanActiveMeta">
+              <span class="fan-active-tag" id="fanActiveTag">Trending</span>
+              <h3 class="fan-active-title" id="fanActiveTitle">Silk Route</h3>
+              <p class="fan-active-sub" id="fanActiveSub">Zuluk · Nathang · Aritar</p>
+              <div class="fan-cta-pair">
+                <button type="button" class="btn btn-glass btn-sm" id="fanInspectBtn">
+                  Inspect Itinerary
+                </button>
+                <a
+                  id="fanBookWaBtn"
+                  href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20want%20to%20book%20this%20package."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  Book on WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div class="fan-controls">
+              <button type="button" class="fan-arrow" id="fanPrevBtn" aria-label="Previous destination">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <div class="fan-dots" id="fanDots"></div>
+              <button type="button" class="fan-arrow" id="fanNextBtn" aria-label="Next destination">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SIGNATURE TOUR PACKAGES -->
+      <section class="section" id="packages">
+        <div class="container">
+          <div class="packages-top" data-reveal>
+            <div>
+              <span class="section-eyebrow">Tailored Domestic &amp; Global Departures</span>
+              <h2 class="section-title">Popular Tour Packages</h2>
+              <p class="section-lead">
+                Transparent per-person starting estimates with verified hotels, private cabs, sightseeing, and direct WhatsApp booking.
+              </p>
+            </div>
+
+            <div class="packages-toolbar">
+              <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  type="search"
+                  id="packageSearchInput"
+                  placeholder="Search destination or activity..."
+                  aria-label="Search tour packages"
+                />
+              </div>
+              <select id="packageSortSelect" aria-label="Sort tour packages">
+                <option value="featured">Sort: Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="days-asc">Duration: Shortest First</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Animated Category Filter Bar -->
+          <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter packages by region">
+            <button type="button" class="filter-pill is-active" data-region="All">All Packages</button>
+            <button type="button" class="filter-pill" data-region="Himalayas & Northeast">Himalayas &amp; Northeast</button>
+            <button type="button" class="filter-pill" data-region="Beaches & Islands">Beaches &amp; Islands</button>
+            <button type="button" class="filter-pill" data-region="Heritage & Wildlife">Heritage &amp; Wildlife</button>
+            <button type="button" class="filter-pill" data-region="International">International</button>
+          </div>
+
+          <div class="filter-status-row">
+            <p class="results-count" id="resultsCount">Showing 17 curated packages</p>
+            <button type="button" class="reset-filter-btn" id="resetFiltersBtn" hidden>Reset filters</button>
+          </div>
+
+          <div class="packages-grid" id="packagesGrid"></div>
+        </div>
+      </section>
+
+      <!-- 4. HANDPICKED STAYS & COMPLETE HOSPITALITY -->
+      <section class="section section-sand" id="stays">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="section-eyebrow">Hospitality · Hotels · Fleet · Catering</span>
+            <h2 class="section-title">Handpicked Stays &amp; End-to-End Travel Care</h2>
+            <p class="section-lead">
+              Every hotel, mountain homestay, houseboat, and resort is vetted by our consultants for warmth, cleanliness, and scenic comfort—paired with seamless transport and group event support.
+            </p>
+          </div>
+
+          <div class="stays-grid">
+            <article class="stay-card" data-reveal-card>
+              <div class="stay-media">
+                <img src="Assets/Hotel_1.webp" alt="Himalayan Ridge Chalets stay" loading="lazy" />
+                <span class="stay-badge">Mountain Retreats</span>
+              </div>
+              <div class="stay-body">
+                <h3>Himalayan Ridge Chalets</h3>
+                <p class="stay-loc">Darjeeling · Gangtok · Sittong · Pelling</p>
+                <p class="stay-desc">Warm timber rooms, mountain-facing balconies, and genuine hill hospitality praised by our returning families.</p>
+                <div class="stay-tags">
+                  <span>Heated Rooms</span>
+                  <span>Valley Balcony</span>
+                  <span>Fresh Meals</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="stay-card" data-reveal-card>
+              <div class="stay-media">
+                <img src="Assets/Hotel_2.webp" alt="Coral Breeze Island Resorts stay" loading="lazy" />
+                <span class="stay-badge">Coastal &amp; Island</span>
+              </div>
+              <div class="stay-body">
+                <h3>Coral Breeze Beach Resorts</h3>
+                <p class="stay-loc">Havelock · Neil · Goa · Puri</p>
+                <p class="stay-desc">Breezy oceanfront properties steps from calm beaches, complete with pool lounges and honeymoon touches.</p>
+                <div class="stay-tags">
+                  <span>Beach Access</span>
+                  <span>Pool Lounge</span>
+                  <span>Couple Suites</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="stay-card" data-reveal-card>
+              <div class="stay-media">
+                <img src="Assets/Hotel_3.webp" alt="Alpine Meadow and Houseboats stay" loading="lazy" />
+                <span class="stay-badge">Signature Comfort</span>
+              </div>
+              <div class="stay-body">
+                <h3>Alpine Lodges &amp; Houseboats</h3>
+                <p class="stay-loc">Srinagar · Gulmarg · Shimla · Manali</p>
+                <p class="stay-desc">Classic Dal Lake cedar houseboats and pine-framed resorts with reliable heating and central sightseeing access.</p>
+                <div class="stay-tags">
+                  <span>Dal Lake Views</span>
+                  <span>Private Lawn</span>
+                  <span>24h Hot Water</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="stay-card" data-reveal-card>
+              <div class="stay-media">
+                <img src="Assets/Hotel_4.webp" alt="Boutique Villas and Eco Lodges stay" loading="lazy" />
+                <span class="stay-badge">Boutique &amp; Global</span>
+              </div>
+              <div class="stay-body">
+                <h3>Boutique Villas &amp; Eco-Stays</h3>
+                <p class="stay-loc">Bali · Vietnam · Bhutan · Sundarban</p>
+                <p class="stay-desc">International 4★ escapes and serene eco-lodges coordinated end-to-end with verified transfers and guides.</p>
+                <div class="stay-tags">
+                  <span>Verified Hygiene</span>
+                  <span>Airport Pickup</span>
+                  <span>24/7 Desk</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="services-strip" data-reveal>
+            <div class="service-item">
+              <div class="service-icon" aria-hidden="true">01</div>
+              <h4>Domestic &amp; International</h4>
+              <p>Curated circuits from Darjeeling, Sikkim, Arunachal &amp; Purulia to Bali, Vietnam &amp; Brazil.</p>
+            </div>
+            <div class="service-item">
+              <div class="service-icon" aria-hidden="true">02</div>
+              <h4>Hotel &amp; Resort Booking</h4>
+              <p>Transparent room categories at budget-friendly rates with zero hidden surprises.</p>
+            </div>
+            <div class="service-item">
+              <div class="service-icon" aria-hidden="true">03</div>
+              <h4>Transport &amp; Sightseeing</h4>
+              <p>Private cabs, mountain SUVs, ferry tickets, permits, and punctual station/airport pickups.</p>
+            </div>
+            <div class="service-item">
+              <div class="service-icon" aria-hidden="true">04</div>
+              <h4>Group Events &amp; Catering</h4>
+              <p>Organized group departures, family celebration events, and dedicated tour catering options.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ABOUT FLAMINGO TOURS -->
+      <section class="section" id="about">
+        <div class="container about-grid">
+          <div class="about-media" data-reveal>
+            <div class="about-frame" id="aboutParallaxFrame">
+              <img src="Assets/about.jpg" alt="Flamingo Tours travel curation and coastal spirit" loading="lazy" />
+            </div>
+            <div class="about-stat-badge">
+              <strong>5.0 ★</strong>
+              <span>Perfect Google Rating · Kolkata</span>
+            </div>
+          </div>
+
+          <div class="about-copy" data-reveal>
+            <span class="section-eyebrow">Our Story · Ariadaha, Dakshineswar</span>
+            <h2 class="section-title">Personal Guidance. Budget-Friendly Brilliance.</h2>
+            <p class="about-para">
+              Born in Ariadaha, Dakshineswar, Kolkata, <strong>Flamingo Tours</strong> (listed on Google as <em>Flamingo Holidays · ফ্লেমিংও হলিডেজ</em>) was built on a simple promise: every traveler deserves thoughtfully planned, transparent, and stress-free holidays without inflated luxury markups.
+            </p>
+            <p class="about-para">
+              Whether it’s an intimate family getaway to Sittong and Darjeeling, a weekend Sundarban river cruise, a honeymoon in Andaman or Kashmir, or an international Bali and Vietnam expedition, our consultants handle every hotel reservation, permit, vehicle, and meal detail with personal accountability.
+            </p>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <strong class="stat-num" data-counter="17" data-suffix="+">17+</strong>
+                <span>Curated Destinations</span>
+              </div>
+              <div class="stat-box">
+                <strong class="stat-num">5.0★</strong>
+                <span>Google Customer Score</span>
+              </div>
+              <div class="stat-box">
+                <strong class="stat-num" data-counter="100" data-suffix="%">100%</strong>
+                <span>Custom Itineraries</span>
+              </div>
+              <div class="stat-box">
+                <strong class="stat-num">6 Days</strong>
+                <span>Fri–Wed Desk Support</span>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <a
+                href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20would%20like%20to%20plan%20a%20custom%20trip."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Chat on WhatsApp
+              </a>
+              <a href="#reviews" class="btn btn-outline">Read Real Traveler Reviews</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TRAVELER MOMENTS — 21st.dev FRAMER MOVEABLE THUMBNAILS CAROUSEL -->
+      <section class="section section-dark" id="gallery">
+        <div class="container">
+          <div class="section-header section-header-center" data-reveal>
+            <span class="section-eyebrow">21st.dev Animated Filmstrip · 15 Captured Moments</span>
+            <h2 class="section-title">Traveler Gallery &amp; Horizons</h2>
+            <p class="section-lead">
+              Drag or swipe the showcase frame, click any expanding filmstrip thumbnail below, or tap Expand to inspect every moment in detail.
+            </p>
+          </div>
+
+          <!-- Ported 21st.dev Framer Moveable Thumbnails (https://21st.dev/@uilayout.contact/components/framer-moveable-thumbnails) -->
+          <div class="thumb-carousel" id="thumbCarousel">
+            <div class="thumb-stage" id="thumbStage">
+              <div class="thumb-track" id="thumbTrack"></div>
+
+              <div class="thumb-caption-bar">
+                <div>
+                  <span class="thumb-counter" id="thumbCounter">01 / 15</span>
+                  <h3 class="thumb-caption-title" id="thumbCaptionTitle">Sunrise Over Misty Peaks</h3>
+                  <p class="thumb-caption-loc" id="thumbCaptionLoc">Eastern Himalayas</p>
+                </div>
+                <button type="button" class="thumb-zoom-btn" id="thumbZoomBtn" aria-label="Open photo in lightbox">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                  Expand
+                </button>
+              </div>
+
+              <button type="button" class="thumb-nav thumb-prev" id="thumbPrevBtn" aria-label="Previous gallery photo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button type="button" class="thumb-nav thumb-next" id="thumbNextBtn" aria-label="Next gallery photo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Expanding Active Thumbnail Filmstrip -->
+            <div class="filmstrip-viewport">
+              <div class="filmstrip-track" id="filmstripTrack" role="tablist" aria-label="Gallery thumbnails"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. VERIFIED GOOGLE REVIEWS -->
+      <section class="section section-sand" id="reviews">
+        <div class="container">
+          <div class="reviews-header" data-reveal>
+            <div>
+              <span class="section-eyebrow">Verified Google Business Profile</span>
+              <h2 class="section-title">Rated 5.0 ★ by Our Travelers</h2>
+              <p class="section-lead">
+                Real words from families and travelers who explored Sittong, Darjeeling, and beyond with Flamingo Holidays.
+              </p>
+            </div>
+            <a
+              href="https://share.google/26ayHbEZVcJVTHMAr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              View Google Profile ↗
+            </a>
+          </div>
+
+          <div class="reviews-marquee-wrap" aria-label="Customer reviews">
+            <div class="reviews-track" id="reviewsTrack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. DIRECT WHATSAPP BOOKING & KOLKATA OFFICE -->
+      <section class="section" id="contact">
+        <div class="container contact-grid">
+          <div class="contact-card-info" data-reveal>
+            <span class="section-eyebrow">Visit or Call Our Kolkata Office</span>
+            <h2 class="section-title">Start Planning Your Next Escape</h2>
+            <p class="contact-intro">
+              Drop by our Ariadaha, Dakshineswar desk or tap WhatsApp to book directly with our trip planners.
+            </p>
+
+            <div class="info-list">
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Office Address</strong>
+                  <p>8, NimChand Karar St, Ariadaha, Dakshineswar, Kolkata, West Bengal 700057, India</p>
+                  <small>Google Plus Code: M988+24 Kolkata, West Bengal</small>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>WhatsApp Booking &amp; Desk</strong>
+                  <p>
+                    <a href="https://wa.me/919674070707" target="_blank" rel="noopener noreferrer">+91 96740 70707 (WhatsApp)</a>
+                    ·
+                    <a href="tel:+919073219815">090732 19815 (Office)</a>
+                  </p>
+                  <small>Instant trip guidance &amp; custom quotes on WhatsApp</small>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Opening Hours</strong>
+                  <p>Friday – Wednesday: 10:00 AM – 9:00 PM</p>
+                  <small>Thursday: Closed</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-quick-btns">
+              <a
+                href="https://share.google/26ayHbEZVcJVTHMAr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                Open in Google Maps ↗
+              </a>
+              <a href="tel:+919674070707" class="btn btn-dark">Call 96740 70707</a>
+            </div>
+          </div>
+
+          <!-- Instant WhatsApp Concierge Card (No Booking Form — Direct WhatsApp Redirect) -->
+          <div class="whatsapp-concierge-card" data-reveal>
+            <div class="wa-card-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Direct WhatsApp Desk · +91 96740 70707</span>
+            </div>
+            <h3>Book Directly on WhatsApp</h3>
+            <p class="form-sub">
+              Skip long forms. Pick your travel vibe below or tap to chat directly with our Kolkata travel experts for instant availability and rates.
+            </p>
+
+            <div class="wa-quick-topics">
+              <a
+                href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20want%20to%20book%20a%20Family%20Holiday%20package."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="wa-topic-pill"
+              >
+                <strong>Family Holidays</strong>
+                <span>Darjeeling, Sikkim, Kashmir, Puri ↗</span>
+              </a>
+              <a
+                href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20want%20to%20book%20a%20Honeymoon%20Escape."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="wa-topic-pill"
+              >
+                <strong>Honeymoon Escapes</strong>
+                <span>Andaman, Bali, Goa, Manali ↗</span>
+              </a>
+              <a
+                href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20want%20to%20book%20a%20Group%20Tour%20or%20Event%20Catering."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="wa-topic-pill"
+              >
+                <strong>Group Tours &amp; Events</strong>
+                <span>Silk Route, Sundarban, Custom Groups ↗</span>
+              </a>
+              <a
+                href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20want%20to%20book%20an%20International%20Tour."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="wa-topic-pill"
+              >
+                <strong>International Trips</strong>
+                <span>Bali, Vietnam, Indonesia, Brazil ↗</span>
+              </a>
+            </div>
+
+            <a
+              href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20would%20like%20to%20book%20a%20tour%20package."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-lg btn-full wa-main-cta"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.12c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.41-5.21-4.61-.15-.21-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.54c.28-.3.61-.38.82-.38.2 0 .41.01.59.01.19 0 .45-.07.7.53.26.62.88 2.15.96 2.31.08.15.13.34.03.54-.1.21-.15.34-.31.52-.15.18-.32.4-.46.54-.15.15-.31.32-.13.63.18.31.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.54.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.21-.31.41-.26.69-.15.28.1 1.8.85 2.11 1 .31.15.51.23.59.36.08.13.08.75-.16 1.43z" />
+              </svg>
+              <span>Chat &amp; Book on WhatsApp · 96740 70707</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Quick WhatsApp Pill -->
+    <a
+      href="https://wa.me/919674070707?text=Hello%20Flamingo%20Tours!%20I%20would%20like%20to%20book%20a%20trip."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="floating-wa"
+      id="floatingWa"
+      aria-label="Book with Flamingo Tours on WhatsApp"
+    >
+      <span class="wa-pulse" aria-hidden="true"></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.12c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.41-5.21-4.61-.15-.21-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.54c.28-.3.61-.38.82-.38.2 0 .41.01.59.01.19 0 .45-.07.7.53.26.62.88 2.15.96 2.31.08.15.13.34.03.54-.1.21-.15.34-.31.52-.15.18-.32.4-.46.54-.15.15-.31.32-.13.63.18.31.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.54.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.21-.31.41-.26.69-.15.28.1 1.8.85 2.11 1 .31.15.51.23.59.36.08.13.08.75-.16 1.43z" />
+      </svg>
+      <span>Book on WhatsApp</span>
+    </a>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-row">
+            <span class="brand-mark-sm" aria-hidden="true">F</span>
+            <div>
+              <strong>Flamingo Tours</strong>
+              <small>Flamingo Holidays · ফ্লেমিংও হলিডেজ</small>
+            </div>
+          </div>
+          <p>
+            Trusted Kolkata tour operator crafting domestic &amp; international holidays, honeymoons, group tours, stays, and custom travel assistance.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#trending">Trending Escapes</a>
+          <a href="#packages">All Tour Packages</a>
+          <a href="#stays">Stays &amp; Hospitality</a>
+          <a href="#gallery">Traveler Gallery</a>
+          <a href="#reviews">5.0★ Reviews</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Popular Circuits</h4>
+          <a href="#packages" data-quick-filter="Himalayas & Northeast">Darjeeling, Gangtok &amp; Sittong</a>
+          <a href="#packages" data-quick-filter="Himalayas & Northeast">Silk Route &amp; Bhutan</a>
+          <a href="#packages" data-quick-filter="Beaches & Islands">Andaman, Goa, Puri &amp; Vizag</a>
+          <a href="#packages" data-quick-filter="Heritage & Wildlife">Sundarban, Kashmir &amp; Manali</a>
+          <a href="#packages" data-quick-filter="International">Bali, Vietnam &amp; Brazil</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kolkata Desk</h4>
+          <p>8, NimChand Karar St, Ariadaha, Dakshineswar, Kolkata 700057</p>
+          <p><a href="https://wa.me/919674070707" target="_blank" rel="noopener noreferrer">WhatsApp: +91 96740 70707</a></p>
+          <p><a href="tel:+919073219815">Office: 090732 19815</a></p>
+          <p>Fri–Wed: 10 AM – 9 PM · Thu Closed</p>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© <span id="yearNow">2026</span> Flamingo Tours (Flamingo Holidays). All rights reserved.</span>
+        <span>Pure HTML5 · CSS3 · Motion &amp; 21st.dev Carousels</span>
+      </div>
+    </footer>
+
+    <!-- PACKAGE ITINERARY MODAL (Direct WhatsApp Booking) -->
+    <div class="modal-backdrop" id="packageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal-panel">
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close itinerary modal">✕</button>
+        <div class="modal-hero">
+          <img id="modalImg" src="" alt="" />
+          <div class="modal-hero-scrim"></div>
+          <div class="modal-hero-text">
+            <span class="modal-region" id="modalRegion"></span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDest"></p>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-meta-bar">
+            <div><small>Duration</small><strong id="modalDuration"></strong></div>
+            <div><small>Best Season</small><strong id="modalSeason"></strong></div>
+            <div><small>Starting From</small><strong id="modalPrice" class="price-accent"></strong></div>
+          </div>
+
+          <div class="modal-columns">
+            <div>
+              <h4>Day-by-Day Highlights</h4>
+              <ol class="itinerary-list" id="modalItinerary"></ol>
+            </div>
+            <div>
+              <h4>Package Inclusions</h4>
+              <ul class="inclusions-list" id="modalInclusions"></ul>
+              <h4 class="mt-20">Key Highlights</h4>
+              <ul class="highlights-list" id="modalHighlights"></ul>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" id="modalCloseFooterBtn">Close</button>
+            <a id="modalWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Book This Trip on WhatsApp ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY LIGHTBOX MODAL -->
+    <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Expanded gallery photo" hidden>
+      <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close lightbox">✕</button>
+      <div class="lightbox-inner">
+        <img id="lightboxImg" src="" alt="" />
+        <div class="lightbox-caption">
+          <strong id="lightboxTitle"></strong>
+          <span id="lightboxLocation"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
